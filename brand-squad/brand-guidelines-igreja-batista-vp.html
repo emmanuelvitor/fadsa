@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brand Guidelines — 1ª Igreja Batista de Vicente Pires</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crimson:      #A01020;
+      --deep-crimson: #5C0010;
+      --ink:          #1C1C1C;
+      --stone:        #6B6B6B;
+      --linen:        #F2F2F2;
+      --smoke:        #D9D9D9;
+      --ember:        #C0392B;
+      --white:        #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--linen);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--white);
+      border-bottom: 4px solid var(--crimson);
+      padding: 64px 80px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .hero-text h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 8px;
+    }
+    .hero-text h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .hero-text h2 span { color: var(--crimson); }
+    .hero-text p {
+      margin-top: 16px;
+      font-size: 17px;
+      color: var(--stone);
+      max-width: 480px;
+    }
+    .hero-badge {
+      background: var(--linen);
+      border-radius: 12px;
+      padding: 24px 32px;
+      text-align: center;
+      min-width: 200px;
+    }
+    .hero-badge .label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+    .hero-badge .value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-top: 4px;
+    }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+
+    .section {
+      padding: 72px 0 48px;
+    }
+    .section + .section { border-top: 1px solid var(--smoke); }
+
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 32px;
+    }
+
+    h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 36px 0 14px;
+    }
+    h3:first-of-type { margin-top: 0; }
+
+    p { margin-bottom: 14px; color: var(--ink); }
+    ul { padding-left: 20px; margin-bottom: 14px; }
+    ul li { margin-bottom: 6px; }
+
+    /* ── TABLE ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+    thead tr { background: var(--ink); color: var(--white); }
+    thead th {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 12px 16px;
+      text-align: left;
+    }
+    tbody tr { background: var(--white); }
+    tbody tr:nth-child(even) { background: var(--linen); }
+    tbody td { padding: 11px 16px; vertical-align: middle; }
+
+    /* ── COLOR PALETTE ── */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .swatch {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+      background: var(--white);
+    }
+    .swatch-color { height: 90px; }
+    .swatch-info { padding: 12px; }
+    .swatch-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .swatch-hex {
+      font-size: 12px;
+      color: var(--stone);
+      margin-top: 2px;
+      font-family: monospace;
+    }
+    .swatch-role {
+      font-size: 11px;
+      color: var(--stone);
+      margin-top: 4px;
+      font-family: 'Montserrat', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .type-specimen {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 32px 36px;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--crimson);
+    }
+    .type-specimen .meta {
+      font-size: 11px;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 10px;
+    }
+    .type-display { font-family: 'Montserrat', sans-serif; font-size: 56px; font-weight: 700; line-height: 1.1; color: var(--ink); }
+    .type-h1      { font-family: 'Montserrat', sans-serif; font-size: 36px; font-weight: 700; color: var(--ink); }
+    .type-h2      { font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 600; color: var(--ink); }
+    .type-h3      { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 600; color: var(--ink); }
+    .type-body-lg { font-family: 'Lato', sans-serif; font-size: 18px; font-weight: 400; color: var(--ink); }
+    .type-body    { font-family: 'Lato', sans-serif; font-size: 16px; font-weight: 400; color: var(--ink); }
+    .type-caption { font-family: 'Lato', sans-serif; font-size: 13px; font-weight: 300; color: var(--stone); }
+    .type-label   { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--stone); }
+
+    /* ── LOGO SECTION ── */
+    .logo-preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .logo-card {
+      border-radius: 10px;
+      padding: 40px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .logo-card.light { background: var(--white); border: 1px solid var(--smoke); }
+    .logo-card.gray  { background: var(--linen); border: 1px solid var(--smoke); }
+    .logo-card.dark  { background: var(--ink); }
+    .logo-card.crimson { background: var(--crimson); }
+    .logo-card-label {
+      font-size: 11px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .logo-card.light  .logo-card-label,
+    .logo-card.gray   .logo-card-label { color: var(--stone); }
+    .logo-card.dark   .logo-card-label,
+    .logo-card.crimson .logo-card-label { color: rgba(255,255,255,.6); }
+
+    /* inline SVG logo */
+    .brand-logo { display: flex; align-items: center; gap: 16px; }
+    .brand-logo svg { flex-shrink: 0; }
+    .brand-logo-text .top    { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 300; letter-spacing: .05em; }
+    .brand-logo-text .middle { font-family: 'Montserrat', sans-serif; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -.01em; }
+    .brand-logo-text .bottom { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 300; letter-spacing: .06em; }
+
+    .logo-card.light  .brand-logo-text .top,
+    .logo-card.light  .brand-logo-text .middle,
+    .logo-card.light  .brand-logo-text .bottom { color: var(--ink); }
+    .logo-card.gray   .brand-logo-text .top,
+    .logo-card.gray   .brand-logo-text .middle,
+    .logo-card.gray   .brand-logo-text .bottom { color: var(--ink); }
+    .logo-card.dark   .brand-logo-text .top,
+    .logo-card.dark   .brand-logo-text .middle,
+    .logo-card.dark   .brand-logo-text .bottom { color: var(--white); }
+    .logo-card.crimson .brand-logo-text .top,
+    .logo-card.crimson .brand-logo-text .middle,
+    .logo-card.crimson .brand-logo-text .bottom { color: var(--white); }
+
+    /* ── DONTS ── */
+    .donts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .dont-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 16px;
+      border-left: 3px solid #e74c3c;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .dont-card::before {
+      content: "✗ ";
+      color: #e74c3c;
+      font-weight: 700;
+    }
+
+    /* ── VOICE CARDS ── */
+    .trait-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .trait-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 20px;
+      border-top: 3px solid var(--crimson);
+    }
+    .trait-card .name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--crimson);
+      margin-bottom: 8px;
+    }
+    .trait-card .desc { font-size: 13px; color: var(--stone); margin-bottom: 8px; }
+    .trait-card .anti {
+      font-size: 11px;
+      color: #e74c3c;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: .04em;
+    }
+    .trait-card .anti::before { content: "Not: "; }
+
+    /* ── MESSAGING ── */
+    .message-box {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin-bottom: 14px;
+      border-left: 4px solid var(--crimson);
+    }
+    .message-box .msg-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 8px;
+    }
+    .message-box .msg-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .tagline-box {
+      background: var(--crimson);
+      border-radius: 10px;
+      padding: 36px 40px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .tagline-box .tag-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+      margin-bottom: 12px;
+    }
+    .tagline-box .tag-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    /* ── DO/DONT VOICE ── */
+    .voice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .voice-col h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      border-radius: 6px 6px 0 0;
+      margin-bottom: 0;
+    }
+    .voice-col.do h4   { background: #27ae60; color: white; }
+    .voice-col.dont h4 { background: #e74c3c; color: white; }
+    .voice-col ul {
+      background: var(--white);
+      border-radius: 0 0 8px 8px;
+      padding: 16px 16px 16px 32px;
+      margin: 0;
+    }
+    .voice-col li { font-size: 14px; margin-bottom: 8px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: var(--white);
+      text-align: center;
+      padding: 36px 40px;
+      margin-top: 48px;
+    }
+    footer p { color: rgba(255,255,255,.5); font-size: 13px; margin: 0; }
+    footer strong { color: var(--white); }
+
+    /* ── UTILITY ── */
+    .chip {
+      display: inline-block;
+      background: var(--linen);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      color: var(--stone);
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .hero { flex-direction: column; padding: 40px 24px 32px; }
+      .logo-preview-grid { grid-template-columns: 1fr; }
+      .voice-grid { grid-template-columns: 1fr; }
+      .container { padding: 0 24px; }
+      .section { padding: 48px 0 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <h1>Brand Guidelines</h1>
+    <h2>1ª Igreja Batista<br><span>de Vicente Pires</span></h2>
+    <p>The definitive reference for visual identity, voice, and communication standards.</p>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <div class="hero-badge">
+      <div class="label">Version</div>
+      <div class="value">1.0.0</div>
+    </div>
+    <div class="hero-badge">
+      <div class="label">Updated</div>
+      <div class="value">Apr 2026</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ── SECTION 1: BRAND OVERVIEW ── -->
+  <div class="section">
+    <div class="section-label">01 — Brand Foundation</div>
+    <div class="section-title">Brand Overview</div>
+
+    <table>
+      <thead><tr><th>Attribute</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Organization</strong></td><td>1ª Igreja Batista de Vicente Pires</td></tr>
+        <tr><td><strong>Category</strong></td><td>Religious institution — Baptist Church</td></tr>
+        <tr><td><strong>Location</strong></td><td>Vicente Pires, Distrito Federal, Brazil</td></tr>
+        <tr><td><strong>Archetype</strong></td><td>Caregiver + Sage</td></tr>
+        <tr><td><strong>Positioning</strong></td><td>A living faith community that offers belonging, spiritual depth, and transformative encounters with God.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="tagline-box">
+      <div class="tag-label">Official Tagline</div>
+      <div class="tag-text">Fé que transforma. Comunidade que acolhe.</div>
+    </div>
+
+    <div class="message-box">
+      <div class="msg-label">Brand Promise</div>
+      <div class="msg-text">Every person who walks through our doors will find a genuine community, honest faith, and a place to belong — exactly as they are.</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div class="message-box">
+        <div class="msg-label">Mission</div>
+        <div class="msg-text" style="font-size:16px;">To make disciples of Jesus Christ in Vicente Pires and beyond, through authentic community, biblical teaching, and compassionate service.</div>
+      </div>
+      <div class="message-box">
+        <div class="msg-label">Vision</div>
+        <div class="msg-text" style="font-size:16px;">A church where every neighborhood in Vicente Pires has a family of faith within walking distance.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: LOGO ── -->
+  <div class="section">
+    <div class="section-label">02 — Logo</div>
+    <div class="section-title">Logo Usage</div>
+
+    <h3>Logo Anatomy</h3>
+    <p>The logo combines two elements: a <strong>symbol</strong> (stylized "V" and Latin cross in two-tone crimson creating a 3D depth effect) and a <strong>wordmark</strong> with three typographic levels.</p>
+
+    <h3>Approved Backgrounds</h3>
+    <div class="logo-preview-grid">
+      <div class="logo-card light">
+        <div class="logo-card-label">On White</div>
+        <div class="brand-logo">
+          <svg width="56" height="64" viewBox="0 0 56 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- V shape -->
+            <polygon points="2,4 14,4 28,48 14,48" fill="#5C0010"/>
+            <polygon points="54,4 42,4 28,48 42,48" fill="#A01020"/>
+            <!-- Cross vertical -->
+            <rect x="22" y="0" width="12" height="52" fill="#A01020"/>
+            <!-- Cross horizontal -->
+            <rect x="8" y="16" width="40" height="11" fill="#A01020"/>
+            <!-- Shadow overlay -->
+            <polygon points="2,4 14,4 28,48 14,48" fill="#5C0010" opacity="0.6"/>
+          </svg>
+          <div class="brand-logo-text">
+            <div class="top">1ª igreja</div>
+            <div class="middle">batista</div>
+            <div class="bottom">Vicente Pires</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="logo-card gray">
+        <div class="logo-card-label">On Light Gray</div>
+        <div class="brand-logo">
+          <svg width="56" height="64" viewBox="0 0 56 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="2,4 14,4 28,48 14,48" fill="#5C0010"/>
+            <polygon points="54,4 42,4 28,48 42,48" fill="#A01020"/>
+            <rect x="22" y="0" width="12" height="52" fill="#A01020"/>
+            <rect x="8" y="16" width="40" height="11" fill="#A01020"/>
+            <polygon points="2,4 14,4 28,48 14,48" fill="#5C0010" opacity="0.6"/>
+          </svg>
+          <div class="brand-logo-text">
+            <div class="top">1ª igreja</div>
+            <div class="middle">batista</div>
+            <div class="bottom">Vicente Pires</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="logo-card dark">
+        <div class="logo-card-label">On Dark (Reversed)</div>
+        <div class="brand-logo">
+          <svg width="56" height="64" viewBox="0 0 56 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="2,4 14,4 28,48 14,48" fill="rgba(255,255,255,0.5)"/>
+            <polygon points="54,4 42,4 28,48 42,48" fill="white"/>
+            <rect x="22" y="0" width="12" height="52" fill="white"/>
+            <rect x="8" y="16" width="40" height="11" fill="white"/>
+            <polygon points="2,4 14,4 28,48 14,48" fill="rgba(255,255,255,0.3)" opacity="0.6"/>
+          </svg>
+          <div class="brand-logo-text">
+            <div class="top">1ª igreja</div>
+            <div class="middle">batista</div>
+            <div class="bottom">Vicente Pires</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="logo-card crimson">
+        <div class="logo-card-label">On Crimson</div>
+        <div class="brand-logo">
+          <svg width="56" height="64" viewBox="0 0 56 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="2,4 14,4 28,48 14,48" fill="rgba(255,255,255,0.5)"/>
+            <polygon points="54,4 42,4 28,48 42,48" fill="white"/>
+            <rect x="22" y="0" width="12" height="52" fill="white"/>
+            <rect x="8" y="16" width="40" height="11" fill="white"/>
+            <polygon points="2,4 14,4 28,48 14,48" fill="rgba(255,255,255,0.3)" opacity="0.6"/>
+          </svg>
+          <div class="brand-logo-text">
+            <div class="top">1ª igreja</div>
+            <div class="middle">batista</div>
+            <div class="bottom">Vicente Pires</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Minimum Size</h3>
+    <table>
+      <thead><tr><th>Format</th><th>Minimum Width</th></tr></thead>
+      <tbody>
+        <tr><td>Digital — full logo</td><td>120px</td></tr>
+        <tr><td>Print — full logo</td><td>30mm</td></tr>
+        <tr><td>Digital — symbol only</td><td>32px</td></tr>
+        <tr><td>Print — symbol only</td><td>10mm</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Logo Don'ts</h3>
+    <div class="donts-grid">
+      <div class="dont-card">Rotate or flip the logo</div>
+      <div class="dont-card">Stretch or distort proportions</div>
+      <div class="dont-card">Change element colors</div>
+      <div class="dont-card">Add shadows or effects</div>
+      <div class="dont-card">Place on busy photo backgrounds</div>
+      <div class="dont-card">Redraw the symbol freehand</div>
+      <div class="dont-card">Use low-resolution versions</div>
+      <div class="dont-card">Use the two crimsons interchangeably</div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 3: COLOR ── -->
+  <div class="section">
+    <div class="section-label">03 — Color</div>
+    <div class="section-title">Color Palette</div>
+
+    <h3>Primary Colors</h3>
+    <div class="palette-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#A01020;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Crimson Faith</div>
+          <div class="swatch-hex">#A01020</div>
+          <div class="swatch-hex">RGB 160, 16, 32</div>
+          <div class="swatch-role">Primary</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#5C0010;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Deep Anchor</div>
+          <div class="swatch-hex">#5C0010</div>
+          <div class="swatch-hex">RGB 92, 0, 16</div>
+          <div class="swatch-role">Primary (shadow)</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Secondary Colors</h3>
+    <div class="palette-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#1C1C1C;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Ink</div>
+          <div class="swatch-hex">#1C1C1C</div>
+          <div class="swatch-role">Primary text</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#6B6B6B;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Stone</div>
+          <div class="swatch-hex">#6B6B6B</div>
+          <div class="swatch-role">Supporting text</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F2F2F2; border:1px solid #ddd;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Linen</div>
+          <div class="swatch-hex">#F2F2F2</div>
+          <div class="swatch-role">Backgrounds</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Extended Palette</h3>
+    <div class="palette-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FAFAFA; border:1px solid #ddd;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Parchment</div>
+          <div class="swatch-hex">#FAFAFA</div>
+          <div class="swatch-role">Page backgrounds</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#D9D9D9;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Smoke</div>
+          <div class="swatch-hex">#D9D9D9</div>
+          <div class="swatch-role">Dividers / borders</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#C0392B;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Ember</div>
+          <div class="swatch-hex">#C0392B</div>
+          <div class="swatch-role">CTAs / highlights</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Color Usage Rules</h3>
+    <ul>
+      <li>Crimson is a <strong>sacred brand color</strong> — use intentionally, not decoratively</li>
+      <li>Never use Crimson Faith as body text color — fails WCAG AA at small sizes</li>
+      <li>All body text must meet WCAG AA contrast: use Ink or Deep Crimson</li>
+      <li>Avoid gradients unless strictly using the two brand crimsons</li>
+    </ul>
+  </div>
+
+  <!-- ── SECTION 4: TYPOGRAPHY ── -->
+  <div class="section">
+    <div class="section-label">04 — Typography</div>
+    <div class="section-title">Typography System</div>
+
+    <h3>Typefaces</h3>
+    <table>
+      <thead><tr><th>Role</th><th>Typeface</th><th>Weights</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Primary</strong></td><td>Montserrat</td><td>300, 400, 600, 700</td><td>Headlines, titles, labels, logo style</td></tr>
+        <tr><td><strong>Secondary</strong></td><td>Lato</td><td>300, 400, 700</td><td>Body text, paragraphs, forms</td></tr>
+        <tr><td><strong>Web fallback</strong></td><td>Segoe UI / Helvetica Neue</td><td>—</td><td>System default when fonts not loaded</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Type Scale</h3>
+
+    <div class="type-specimen">
+      <div class="meta">Display — Montserrat 700 — 56px</div>
+      <div class="type-display">Fé que une</div>
+    </div>
+    <div class="type-specimen">
+      <div class="meta">H1 — Montserrat 700 — 36px</div>
+      <div class="type-h1">Domingo de Culto</div>
+    </div>
+    <div class="type-specimen">
+      <div class="meta">H2 — Montserrat 600 — 28px</div>
+      <div class="type-h2">Grupos de Estudo Bíblico</div>
+    </div>
+    <div class="type-specimen">
+      <div class="meta">H3 — Montserrat 600 — 22px</div>
+      <div class="type-h3">Agenda de Eventos</div>
+    </div>
+    <div class="type-specimen">
+      <div class="meta">Body Large — Lato 400 — 18px</div>
+      <div class="type-body-lg">Venha fazer parte de uma comunidade que acolhe e transforma vidas através da fé.</div>
+    </div>
+    <div class="type-specimen">
+      <div class="meta">Body — Lato 400 — 16px</div>
+      <div class="type-body">Todos são bem-vindos em nossa comunidade, independente de onde estejam em sua jornada de fé.</div>
+    </div>
+    <div class="type-specimen">
+      <div class="meta">Caption — Lato 300 — 13px</div>
+      <div class="type-caption">Foto: Culto de celebração, março de 2026 — Vicente Pires, DF</div>
+    </div>
+    <div class="type-specimen">
+      <div class="meta">Label — Montserrat 600 Uppercase — 11px</div>
+      <div class="type-label">Anúncios da Semana</div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 5: VOICE & TONE ── -->
+  <div class="section">
+    <div class="section-label">05 — Voice & Tone</div>
+    <div class="section-title">Voice & Tone</div>
+
+    <h3>Brand Personality</h3>
+    <div class="trait-grid">
+      <div class="trait-card">
+        <div class="name">Welcoming</div>
+        <div class="desc">Open, inclusive language with no insider jargon.</div>
+        <div class="anti">Cold, exclusive, gatekeeping</div>
+      </div>
+      <div class="trait-card">
+        <div class="name">Grounded</div>
+        <div class="desc">Truthful, scripture-anchored, consistent.</div>
+        <div class="anti">Sensationalist, trend-chasing</div>
+      </div>
+      <div class="trait-card">
+        <div class="name">Warm</div>
+        <div class="desc">Personal and empathetic; uses "you" and "we".</div>
+        <div class="anti">Institutional, corporate</div>
+      </div>
+      <div class="trait-card">
+        <div class="name">Hopeful</div>
+        <div class="desc">Forward-looking; emphasizes transformation.</div>
+        <div class="anti">Guilt-driven, fear-based</div>
+      </div>
+      <div class="trait-card">
+        <div class="name">Communal</div>
+        <div class="desc">Highlights belonging and shared life together.</div>
+        <div class="anti">Individualistic, transactional</div>
+      </div>
+    </div>
+
+    <h3>Voice Dos and Don'ts</h3>
+    <div class="voice-grid">
+      <div class="voice-col do">
+        <h4>Do</h4>
+        <ul>
+          <li>Speak directly to the reader: <em>"You are welcome here."</em></li>
+          <li>Use inclusive "we": <em>"We gather every Sunday..."</em></li>
+          <li>Anchor in hope: <em>"There is a place for you at this table."</em></li>
+          <li>Write short, clear sentences accessible to all reading levels</li>
+          <li>Name the location with pride: <em>"right here in Vicente Pires"</em></li>
+        </ul>
+      </div>
+      <div class="voice-col dont">
+        <h4>Don't</h4>
+        <ul>
+          <li>Use heavy theological jargon without explanation</li>
+          <li>Write guilt-driven CTAs: <em>"If you haven't been coming..."</em></li>
+          <li>Over-formalize: <em>"The Board hereby informs..."</em></li>
+          <li>Use hype language: <em>"Game-changing worship experience!"</em></li>
+          <li>Refer to outsiders as "them"</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Vocabulary Reference</h3>
+    <table>
+      <thead><tr><th>Prefer</th><th>Avoid</th></tr></thead>
+      <tbody>
+        <tr><td>Community</td><td>Congregation (in formal contexts)</td></tr>
+        <tr><td>Gather / Come together</td><td>Attend / Show up</td></tr>
+        <tr><td>Journey / Walk</td><td>Program / Track</td></tr>
+        <tr><td>Welcome</td><td>Permit / Allow</td></tr>
+        <tr><td>Share</td><td>Broadcast</td></tr>
+        <tr><td>Home</td><td>Institution / Organization</td></tr>
+        <tr><td>Encounter</td><td>Experience (overused)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Messaging Hierarchy</h3>
+    <table>
+      <thead><tr><th>Level</th><th>Rule</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Level 1</strong> — Always say</td><td>Core identity messages</td><td>Everyone is welcome; community rooted in scripture; Vicente Pires is our home</td></tr>
+        <tr><td><strong>Level 2</strong> — Say when relevant</td><td>Supporting contextual messages</td><td>Event details, outreach activities, transformation stories</td></tr>
+        <tr><td><strong>Level 3</strong> — Never say</td><td>Off-limits topics</td><td>Political endorsements; condemnatory language toward other faiths; fear-based messaging</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── SECTION 6: APPLICATIONS ── -->
+  <div class="section">
+    <div class="section-label">06 — Applications</div>
+    <div class="section-title">Usage Examples</div>
+
+    <table>
+      <thead><tr><th>Touchpoint</th><th>Specification</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Social Media Profile</strong></td>
+          <td>Symbol-only logo on white · Tagline in Montserrat Regular for cover · Bio: location + mission + website</td>
+        </tr>
+        <tr>
+          <td><strong>Email Signature</strong></td>
+          <td>Full logo 160px wide · Name and role · Lato Regular 13px · Website link</td>
+        </tr>
+        <tr>
+          <td><strong>Print Flyers</strong></td>
+          <td>Full logo header · Lato min 11pt · Crimson Faith accent bar · White or Linen background</td>
+        </tr>
+        <tr>
+          <td><strong>Social Media Posts</strong></td>
+          <td>Crimson strip 8% of height at bottom · White logo on strip · Montserrat Bold headlines · Warm candid photography</td>
+        </tr>
+        <tr>
+          <td><strong>Website Header</strong></td>
+          <td>White background · Full color logo left-aligned · Montserrat SemiBold navigation · Crimson Faith CTA button</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── SECTION 7: GOVERNANCE ── -->
+  <div class="section">
+    <div class="section-label">07 — Governance</div>
+    <div class="section-title">Brand Management</div>
+
+    <table>
+      <thead><tr><th>Role</th><th>Responsibility</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Brand Lead</strong></td><td>All external-facing materials and approvals</td></tr>
+        <tr><td><strong>Social Media Team</strong></td><td>May use approved templates without individual approval</td></tr>
+        <tr><td><strong>External Designers</strong></td><td>Must receive guidelines before starting; submit drafts for review</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Review Cadence</h3>
+    <ul>
+      <li>Full guidelines reviewed <strong>annually every April</strong></li>
+      <li>Minor updates (templates, palette additions) may be made quarterly with change log notation</li>
+      <li>Any new logo variation or typeface change requires formal brand review</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  <p><strong>1ª Igreja Batista de Vicente Pires</strong> · Brand Guidelines v1.0.0 · April 2026</p>
+  <p style="margin-top:6px;">For questions, contact the Brand Lead before producing new materials.</p>
+</footer>
+
+</body>
+</html>
